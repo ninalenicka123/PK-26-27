@@ -15,8 +15,7 @@ void wczytaj(punkt & p){// - która wczytuje współrzędne punktu
 }
 
 void wypisz(const punkt & p){// - która wypisuje współrzędne punktu
-
-
+     cout << p.nazwa << " = [" << p.x << ", " << p.y << ", " << p.z << "]" << endl;
 }
 
 float odleglosc(const punkt * p1, const punkt * p2){ //- która oblicza odległość pomiędzy punktami p1 i p2.
@@ -40,9 +39,19 @@ int main(){
     for(int i=0; i<n; i++){
         wczytaj (T[i]);
     }
-
-    cout << odleglosc(&T[0],&T[1]);
+    cout << "Punkty: " << endl;
+    for(int i=0; i<n; i++){
+        wypisz(T[i]);
+    }
+    cout << "Odległości: " << endl;
+    cout << fixed << setprecision(3);
+    for (int i=0; i<n; i++){
+        for(int j=i+1; j<n; j++){
+            cout << T[i].nazwa << " - " << T[j].nazwa << ": "<< odleglosc(&T[i], &T[j]) << endl;
+        }
+    }
 
     return 0;
+    delete []T;
     //zwolnij pamiec
 }

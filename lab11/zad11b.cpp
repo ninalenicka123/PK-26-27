@@ -27,7 +27,16 @@ void dodaj(Osoba *T[]){
     if(wolne!=-1){
         Osoba* nowa_os = new Osoba;
         T[wolne]= nowa_os;
-        cin >> nowa_os ->imie >> nowa_os ->nazw >> nowa_os ->wiek >> nowa_os ->waga >> nowa_os->datur;
+        cout << "Imię: ";
+        cin >> nowa_os ->imie;
+        cout << "Nazwisko: ";
+        cin>> nowa_os ->nazw;
+        cout << "Waga: ";
+        cin>> nowa_os ->waga;
+        cout << "Data urodzenia: ";
+        cin>> nowa_os->datur;
+        int wiek = 2023 - stoi(nowa_os->datur.substr(0,4));
+        nowa_os->wiek = wiek;
     }
     else
         cout << "Brak wolnych miejsc w tablicy";
@@ -39,47 +48,67 @@ void dodaj(Osoba *T[]){
 }
 
 void usun (Osoba* T[], int indeks){ // elem
+    if(indeks<0 || indeks>=10)
+        cout << "Indeks poza zakresem tablicy " <<endl;
+    else if (T[indeks] == nullptr)
+        cout << "Brak osoby pod wskazanym indeksem" << endl;
+    else{
+        delete T[indeks];
+        T[indeks]=nullptr;}
+    
     // czu element rozny od nullptr?
     // jak tak delete tab[ind];
     // musisz wpisac ponownie nullptr
 }
 
 void wypisz (Osoba* T[]){ // cala tab
-    //obsluga cout
+    for (int i=0;i<ILE_OSOB;i++){
+        cout << "[" << i << "] ";
+        if (T[i]!= nullptr)
+            cout << T[i]->imie << " "<< T[i]->nazw << ", "<< T[i] ->waga << " kg, "<< T[i] ->wiek << " lat, ur. "<< T[i] ->datur << endl;
+        else 
+            cout<<"Wolne" << endl;
+    }
 }
 
 int main(){
 
     Osoba *T [ILE_OSOB];
+    for(int i=0; i<ILE_OSOB; i++){
+        T[i]=nullptr;
+    }
+    int n;
     cout <<"1. Dodaj "<<endl;
     cout <<"2. Usuń "<<endl;
     cout <<"3. Wypisz "<<endl;
     cout <<"0. Zakończ "<<endl;
-    int n;
+    do {
+    
     cout << "Wybór: ";
     cin >>n;
-    for(int i=0; i<ILE_OSOB; i++){
-        T[i]=nullptr;
-    }
+    
     switch (n){
         case 1: 
             dodaj(T);
             break;
         case 2:
-            int indeks;
+            {int indeks;
             cout << "Podaj indeks: ";
             cin >> indeks;
             usun(T, indeks);
-            break;
+            break;}
         case 3: 
             wypisz(T);
             break;
-        case 4: 
-            return 0;
-
+        case 0: break;
+        default: cout << "Nieprawidłowy wybór" << endl;
     }
-
-
+    }
+    while(n!=0);
+    for(int i=0;i<ILE_OSOB;i++){
+        delete T[i];
+        T[i]=nullptr;
+    }
 
 
 
